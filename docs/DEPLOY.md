@@ -7,9 +7,7 @@
 3. Faça push na `main` (ou rode o workflow manualmente em **Actions**)
 4. O workflow `.github/workflows/deploy.yml` faz: `npm ci` → `npm run build` → publica `dist/`
 
-Site padrão: `https://phchemin.github.io/luale-club/`
-
-> Se a URL for *project page* (`/luale-club/`) e os CSS/JS quebrarem, descomente `VITE_BASE_PATH: /luale-club/` no workflow. Com domínio custom e `base: './'`, em geral não precisa.
+Site: `https://www.lualemailclub.com.br/`. O endereço `https://phchemin.github.io/luale-club/` também funciona enquanto o domínio não está configurado no Pages.
 
 ## 2. Domínio personalizado
 
@@ -18,27 +16,24 @@ Documentação oficial: [Configuring a custom domain](https://docs.github.com/pt
 ### No GitHub
 
 1. **Settings → Pages → Custom domain**
-2. Digite o domínio (ex.: `www.cliente.com.br` ou `linktree.cliente.com.br`)
+2. Digite `www.lualemailclub.com.br`
 3. Salve e aguarde a checagem DNS
 4. Depois de ok, marque **Enforce HTTPS**
+5. O mesmo domínio está em `url` (`src/site.config.ts`: canonical, Open Graph, sitemap e robots) e em `public/CNAME`
+
+Configure o DNS **antes** de salvar o domínio no Pages: a partir daí o endereço `github.io` redireciona para ele.
 
 ### No DNS do domínio (registrador)
 
-**Subdomínio (recomendado para linktree / vitrine)**
-
 | Tipo | Nome | Valor |
 | --- | --- | --- |
-| CNAME | linktree (ou www) | `SEU_USER.github.io` |
-
-**Opção apex (cliente.com.br)**
-
-| Tipo | Nome | Valor |
-| --- | --- | --- |
+| CNAME | www | `phchemin.github.io` |
 | A | @ | `185.199.108.153` |
 | A | @ | `185.199.109.153` |
 | A | @ | `185.199.110.153` |
 | A | @ | `185.199.111.153` |
-| CNAME | www | `SEU_USER.github.io` |
+
+Com os registros `A`, `lualemailclub.com.br` redireciona para o `www`.
 
 Propagação: minutos a 48h. Enquanto isso o `*.github.io` já funciona.
 
@@ -52,7 +47,7 @@ Propagação: minutos a 48h. Enquanto isso o `*.github.io` já funciona.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # gera dist/
+npm run build    # gera dist/ pré-renderizado
 npm run preview  # testa o build
 ```
 
@@ -61,4 +56,6 @@ npm run preview  # testa o build
 - [ ] Source do Pages = GitHub Actions
 - [ ] Último workflow em verde
 - [ ] Domínio configurado (se houver) + HTTPS
+- [ ] `site.url` = domínio final; `/robots.txt` e `/sitemap.xml` respondem
 - [ ] WhatsApp / e-mail / redes testados no ar
+- [ ] Revisão completa: skill `delivery-qa`

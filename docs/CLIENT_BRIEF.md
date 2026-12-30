@@ -1,19 +1,20 @@
 # Brief rápido do cliente — Luale Club
 
-Cole as respostas aqui antes de pedir à IA para personalizar o esqueleto.
-**Só "Dados" é essencial.** O resto ajuda, mas cliente raramente sabe responder perguntas visuais — deixe em branco o que ele não souber. A IA infere a partir do segmento e propõe direções para testar com ele (ver `docs/ART_DIRECTION.md`).
+Cole as respostas aqui antes de pedir ao agente para personalizar o esqueleto.
+**Só "Dados" é essencial.** O resto ajuda, mas cliente raramente sabe responder perguntas visuais — deixe em branco o que ele não souber. O agente infere a partir do segmento, registra premissas e propõe direções para testar com ele (skill `design-landing`).
 
 ## Dados (essencial)
 
-- Nome / marca:
-- Segmento:
+- Nome / marca: Lualê Mail Club
+- Segmento: clube de cartas — papelaria ilustrada por correio
 - Cidade / região (se relevante):
-- 3 serviços ou produtos:
+- 3 serviços ou produtos: uma edição por mês (carta, postais, cards, adesivos, selo e marca-páginas)
 - WhatsApp (com DDI, só números):
 - E-mail:
-- Instagram / outras redes:
-- Domínio desejado:
+- Instagram / outras redes: https://www.instagram.com/luale.mailclub/ · loja: https://br.shp.ee/Wp26SUfL
+- Domínio desejado: www.lualemailclub.com.br
 - Logo / fotos disponíveis (reais do cliente valem mais que banco de imagem):
+- Identidade visual (manual, fontes, cores oficiais) — se existir, é o que vale: `docs/references/site-base/`
 
 ## Negócio (ajuda muito, e o cliente costuma saber)
 
@@ -30,7 +31,7 @@ Cole as respostas aqui antes de pedir à IA para personalizar o esqueleto.
 - Sobre (3–5 linhas) — se o layout tiver seção sobre:
 - Expressões que ele ou os clientes dele usam (gírias, jargão, bordões):
 
-## Visual (opcional — em branco = a IA propõe)
+## Visual (opcional — em branco = o agente propõe)
 
 Perguntas indiretas funcionam melhor que "qual cor você quer?".
 
@@ -38,9 +39,18 @@ Perguntas indiretas funcionam melhor que "qual cor você quer?".
 - 3 palavras que a marca **não** é:
 - Uma marca, lugar ou objeto (de qualquer área) que tem a "cara" que ele quer:
 - Cores que já usa (fachada, uniforme, embalagem, Instagram):
+- Fontes que já usa (logo, cardápio, placa, Instagram):
 - O que NÃO quer no visual:
 - Referências visuais (links):
 - Abertura a arriscar (seguro / meio-termo / pode ousar):
+
+## Busca (SEO)
+
+- Como as pessoas procuram esse serviço (palavras, perguntas):
+- Cidades/bairros atendidos:
+- Atende presencial, online ou os dois:
+- Perguntas que o cliente responde todo dia no WhatsApp (viram FAQ):
+- Tem Google Business Profile? Link:
 
 ## Formato
 

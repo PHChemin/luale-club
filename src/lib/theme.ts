@@ -1,3 +1,12 @@
+/**
+ * Cor da marca para efeitos em canvas/WebGL, que não leem `var(--primary)`.
+ * Manter igual a `--primary` em `src/styles/main.css`.
+ */
+export const brandColor = "#6d1f34"
+
+/** Dourado de destaque em canvas. Manter igual a `--color-ouro` em `src/styles/main.css`. */
+export const accentColor = "#dba935"
+
 import { useEffect, useState } from "react"
 
 /** Tracks the painted page background, not only the `.dark` class. */

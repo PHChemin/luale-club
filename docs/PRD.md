@@ -7,8 +7,8 @@ construir — não *como* (veja `SDD.md` e `UI_GUIDANCE.md`).
 
 | Campo | Valor |
 | --- | --- |
-| Nome do cliente / marca | |
-| Área de atuação | |
+| Nome do cliente / marca | Lualê Mail Club |
+| Área de atuação | Papelaria ilustrada por correio, uma edição por mês |
 | Público-alvo | |
 | Tom de voz | (ex.: acolhedor, técnico, premium, divertido) |
 | Idioma do site | pt-BR |
@@ -30,14 +30,14 @@ Uma frase: o visitante deve sair entendendo X e fazendo Y (ex.: clicar no WhatsA
 | --- | --- |
 | WhatsApp | |
 | E-mail | |
-| Instagram | |
-| Outro | |
+| Instagram | https://www.instagram.com/luale.mailclub/ |
+| Loja na Shopee | https://br.shp.ee/Wp26SUfL |
 
 ## Domínio
 
 | Campo | Valor |
 | --- | --- |
-| URL desejada | (ex.: www.cliente.com.br ou linktree.seudominio.com.br) |
+| URL desejada | www.lualemailclub.com.br |
 | Quem compra / renova o domínio | Cliente / Freelancer |
 | Já possui domínio? | Sim / Não |
 
