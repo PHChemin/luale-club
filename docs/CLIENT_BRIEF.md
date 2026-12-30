@@ -5,16 +5,16 @@ Cole as respostas aqui antes de pedir ao agente para personalizar o esqueleto.
 
 ## Dados (essencial)
 
-- Nome / marca:
-- Segmento:
+- Nome / marca: Lualê mail club
+- Segmento: clube de cartas — papelaria ilustrada por correio
 - Cidade / região (se relevante):
-- 3 serviços ou produtos:
+- 3 serviços ou produtos: uma edição por mês (carta, postais, cards, adesivos, selo e marca-páginas)
 - WhatsApp (com DDI, só números):
 - E-mail:
-- Instagram / outras redes:
+- Instagram / outras redes: https://www.instagram.com/luale.mailclub/ · loja: https://br.shp.ee/Wp26SUfL
 - Domínio desejado:
 - Logo / fotos disponíveis (reais do cliente valem mais que banco de imagem):
-- Identidade visual (manual, fontes, cores oficiais) — se existir, é o que vale:
+- Identidade visual (manual, fontes, cores oficiais) — se existir, é o que vale: `docs/references/site-base/`
 
 ## Negócio (ajuda muito, e o cliente costuma saber)
 

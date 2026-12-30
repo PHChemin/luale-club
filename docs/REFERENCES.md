@@ -18,6 +18,10 @@ Ao aprovar um projeto com o cliente, registre aqui. Três linhas bem escritas va
 - **Reutilizável:** técnica ou componente que vale levar para outros clientes.
 ```
 
+## Site de referência
+
+`docs/references/site-base/` — página HTML da identidade do Luale Club, base visual deste site. Abrir o `index.html` no navegador.
+
 ## Projetos
 
 <!-- Adicione abaixo, o mais recente primeiro. -->
