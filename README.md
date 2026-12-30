@@ -1,22 +1,6 @@
 # Luale Club
 
-Landing do Luale Club, a partir do [react-landpage-template](https://github.com/PHChemin/react-landpage-template): **Vite + React + TypeScript + Tailwind CSS v4**, motion (Magic UI / Originkit) e deploy no **GitHub Pages**.
-
-O visual ainda é o demo do template. O próximo passo é preencher a documentação abaixo — sem isso, não personalize `src/App.tsx` nem os tokens.
-
-## Documentação a preencher
-
-Campos em branco são esperados. Não invente dados do cliente: o que não souber, deixe vazio. A skill `.cursor/skills/design-landing/` infere o resto e registra como hipótese.
-
-| Arquivo | O que escrever agora |
-| --- | --- |
-| [docs/CLIENT_BRIEF.md](docs/CLIENT_BRIEF.md) | Dados, negócio e frases. Só a seção **Dados** é essencial. |
-| [docs/PRD.md](docs/PRD.md) | O que a landing precisa comunicar e quais contatos linkar. |
-| [docs/REFERENCES.md](docs/REFERENCES.md) | Links e prints. Arquivos de imagem vão em `docs/references/`. |
-| [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) | Deixar em branco até a skill `design-landing`. |
-| [docs/SDD.md](docs/SDD.md) | Stack já descrita. Ajustar só se a decisão técnica mudar. |
-| [docs/UI_GUIDANCE.md](docs/UI_GUIDANCE.md) | Regras gerais. Ajustar só com uma exceção deste projeto. |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Domínio, quando existir. Pages: `https://phchemin.github.io/luale-club/`. |
+Landing do Luale Club, a partir do [react-landpage-template](https://github.com/PHChemin/react-landpage-template): **Vite + React + TypeScript + Tailwind CSS v4**, motion (Magic UI / Animate UI / Originkit), HTML pré-renderizado para SEO e deploy no **GitHub Pages**.
 
 ## Stack
 
@@ -25,8 +9,19 @@ Campos em branco são esperados. Não invente dados do cliente: o que não soube
 | UI | React 19 + TypeScript |
 | Estilo | Tailwind v4 (`@tailwindcss/vite`) + tokens shadcn |
 | Motion bank | Magic UI (via shadcn) + Originkit (pré-baixado) + handmade |
-| Build | Vite → `dist/` estático |
+| Build | Vite → `dist/` estático, pré-renderizado (conteúdo no HTML) |
+| SEO | `src/site.config.ts` → metas, Open Graph, JSON-LD, robots, sitemap |
 | Deploy | GitHub Actions → GitHub Pages |
+
+```
+código (React, Tailwind, deps)
+        │
+        ▼  npm run build (vite build + pré-render)
+     dist/  (HTML com o conteúdo + CSS/JS)
+        │
+        ▼  Actions
+  GitHub Pages (site no ar)
+```
 
 ## Começar
 
@@ -37,39 +32,71 @@ npm run dev
 
 Abra o endereço do terminal (geralmente `http://localhost:5173`).
 
-Depois da documentação:
+### Checklist de personalização
 
-1. Ajuste tokens/cores em `src/styles/main.css`.
-2. Troque textos, links e CTAs em `src/App.tsx` (e `index.html` title/description).
-3. Coloque logo/fotos em `public/` se precisar.
-4. `npm run build` → `npm run preview`.
-5. Deploy: `docs/DEPLOY.md`.
+1. Preencha `docs/CLIENT_BRIEF.md` e `docs/PRD.md`.
+2. Identidade, contatos e SEO em `src/site.config.ts`; textos em `src/content.ts`.
+3. Tokens de cor, fonte e movimento em `src/styles/main.css`; fontes da identidade no `index.html`.
+4. Seções em `src/sections/` (o demo é vitrine do bank — monte a estrutura do cliente).
+5. Logo, fotos, `og-image.png` (1200×630) e `apple-touch-icon.png` em `public/`.
+6. `npm run build` (lista os placeholders que sobraram) → `npm run shots`.
+7. Deploy: `docs/DEPLOY.md`.
 
 Contato só via links (`wa.me`, `mailto:`, redes) — Pages é estático.
 
 ## Banco de componentes
 
-Código já versionado no repo (sem fetch no dia a dia):
+Código já versionado no repo (sem fetch no dia a dia do cliente):
 
 | Origem | Pasta | Política |
 | --- | --- | --- |
-| **Originkit** | `src/components/originkit/` | Salvo no template (limite free ~3 fetches/dia) |
-| **Magic UI / shadcn** | `src/components/ui/` | Starter set; no projeto: `npx shadcn add @magicui/<nome>` |
-| **Handmade** | `src/components/handmade/` | Efeitos próprios (ex.: `ClickEffects`) |
+| **Originkit** | `src/components/originkit/` | **Salvar no template** (limite free ~3 fetches/dia) |
+| **Magic UI / shadcn** | `src/components/ui/` | Starter set no template; no projeto: `npx shadcn add @magicui/<nome>` |
+| **Handmade** | `src/components/handmade/` | Seus efeitos (ex.: `ClickEffects`) |
 
 Detalhes: [`src/components/README.md`](src/components/README.md).
 
+### Adicionar mais componentes
+
 ```bash
+# Magic UI / shadcn (sem limite diário típico)
 npx shadcn@latest add @magicui/<nome>
 npx shadcn@latest add button
 
+# Originkit — preferir crescer o banco no template nos dias calmos
 npx originkit login
 npx originkit add <nome>
 ```
 
 Config: `components.json` (shadcn + registry `@magicui`) e `originkit.components.json`.
 
-Não commite a pasta `.originkit/` (login/cache local). Já está no `.gitignore`.
+> Não commite a pasta `.originkit/` (login/cache local). Já está no `.gitignore`.
+
+## Agentes de IA
+
+Instruções em [`AGENTS.md`](AGENTS.md) (lido por Cursor, Codex, Copilot, Gemini…; o Claude Code lê pelo `CLAUDE.md`). Skills em [`.agents/skills/`](.agents/skills/) — `.claude/skills` aponta para a mesma pasta.
+
+| Skill | Para |
+| --- | --- |
+| `design-landing` | Do tema do cliente ao visual, com prints |
+| `building-sections` | Seções, componentes, barrels e imports |
+| `motion` | Animações: ferramenta, tokens, reduced motion, performance |
+| `seo` | Busca no Google e em assistentes de IA |
+| `writing-docs` | Docs só com o estado atual |
+| `git-commit` / `pull-request` | Commits e PRs (nada sem pedido; merge só com confirmação) |
+| `delivery-qa` | Conferência antes de entregar |
+
+## Docs
+
+| Arquivo | Uso |
+| --- | --- |
+| [docs/CLIENT_BRIEF.md](docs/CLIENT_BRIEF.md) | Respostas rápidas do cliente |
+| [docs/PRD.md](docs/PRD.md) | Requisitos do projeto |
+| [docs/SDD.md](docs/SDD.md) | Decisão técnica / arquitetura |
+| [docs/UI_GUIDANCE.md](docs/UI_GUIDANCE.md) | Invariantes, heurísticas e território livre de design |
+| [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) | Direção visual vigente do cliente |
+| [docs/REFERENCES.md](docs/REFERENCES.md) | Projetos que funcionaram (e o que não repetir) |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Pages, Actions e domínio custom |
 
 ## Deploy
 
@@ -82,12 +109,19 @@ Não commite a pasta `.originkit/` (login/cache local). Já está no `.gitignore
 
 ```bash
 npm run dev       # desenvolvimento
-npm run build     # gera dist/
+npm run build     # dist/ pré-renderizado + robots.txt + sitemap.xml
 npm run preview   # testa o build localmente
+npm run shots     # prints 390/1440 em .shots/ + erros do console
 ```
 
-## O que não versionar
+`npm run shots` usa Playwright via `npx` (sem dependência no projeto). Na primeira vez:
+
+```bash
+npx playwright@1.52.0 install chromium
+```
+
+## Segurança / o que NÃO versionar
 
 - `.env` / secrets / API keys
 - `.originkit/` (credenciais/cache do CLI)
-- `node_modules/`, `dist/`
+- `node_modules/`, `dist/`, `.shots/`
