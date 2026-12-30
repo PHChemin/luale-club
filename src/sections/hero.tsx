@@ -1,6 +1,7 @@
 import { Star } from "@/components/handmade"
 import { ExternalLink, Sticker } from "@/components/site"
 import { hero, instagramHandle, nav } from "@/content"
+import { useInView } from "@/hooks"
 import { asset } from "@/lib/asset"
 import { links } from "@/site.config"
 
@@ -14,8 +15,10 @@ const sky = [
 
 /** Abertura: navegação e cartão com a marca. */
 export function Hero() {
+  const { ref, inView } = useInView<HTMLElement>()
+
   return (
-    <section id="inicio" aria-labelledby="inicio-title">
+    <section ref={ref} id="inicio" data-em-cena={inView || undefined} aria-labelledby="inicio-title">
       <svg className="ceu" aria-hidden="true">
         {sky.map(([x, y, radius, angle]) => (
           <svg key={`${x}-${y}`} x={`${x}%`} y={`${y}%`} width="1" height="1" overflow="visible">

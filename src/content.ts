@@ -36,14 +36,26 @@ export const club = {
   ],
 } as const
 
-export type Piece = { src: string; width: number; height: number; alt: string }
-type PieceGroup = { className: string; caption: string; pieces: readonly Piece[] }
+export type Piece = {
+  src: string
+  width: number
+  height: number
+  alt: string
+}
+export type PieceGroup = {
+  /** Posição do grupo na mesa (`src/styles/site.css`). */
+  className: string
+  caption: string
+  /** Ordem em que a primeira peça cai na mesa, dentro da linha. */
+  order: number
+  pieces: readonly Piece[]
+}
 
-/** `className` posiciona o grupo na mesa (`src/styles/site.css`). */
 const pieceGroups: readonly PieceGroup[] = [
   {
     className: "cards",
     caption: "2 cards colecionáveis",
+    order: 0,
     pieces: [
       {
         src: "/img/p-abrir.webp",
@@ -62,6 +74,7 @@ const pieceGroups: readonly PieceGroup[] = [
   {
     className: "postais",
     caption: "2 cartões-postais",
+    order: 2,
     pieces: [
       {
         src: "/img/p-vela.webp",
@@ -80,6 +93,7 @@ const pieceGroups: readonly PieceGroup[] = [
   {
     className: "selinho",
     caption: "1 selo especial",
+    order: 4,
     pieces: [
       {
         src: "/img/p-selo.webp",
@@ -92,6 +106,7 @@ const pieceGroups: readonly PieceGroup[] = [
   {
     className: "marca",
     caption: "1 marca-páginas",
+    order: 0,
     pieces: [
       {
         src: "/img/p-marca.webp",
@@ -104,6 +119,7 @@ const pieceGroups: readonly PieceGroup[] = [
   {
     className: "carta",
     caption: "Carta noturna",
+    order: 1,
     pieces: [
       {
         src: "/img/p-carta.webp",
@@ -116,6 +132,7 @@ const pieceGroups: readonly PieceGroup[] = [
   {
     className: "cartela",
     caption: "Cartela de adesivos",
+    order: 2,
     pieces: [
       {
         src: "/img/p-cartela.webp",

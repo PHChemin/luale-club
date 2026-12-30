@@ -1,0 +1,192 @@
+/* Movimento da página. Tudo parte do visual de site.css e termina nele: sem
+   suporte, sem JS ou com reduced motion a página fica no estado final. */
+
+.dobra,
+.interior {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Peças caem na mesa, uma a uma. `rotate` termina na inclinação de cada peça. */
+  .js .mesa figure:not([data-na-mesa]) > * {
+    opacity: 0;
+  }
+  .mesa figure[data-na-mesa] > button {
+    animation: cair var(--duration-slow) var(--ease-out-soft) calc(var(--i) * 110ms) backwards;
+  }
+  .mesa figure[data-na-mesa] > figcaption {
+    animation: surgir var(--duration-slow) var(--ease-out-soft) 500ms backwards;
+  }
+
+  /* Loops discretos; pausam fora da tela (`data-em-cena`). */
+  .lua {
+    animation: flutuar 9s var(--ease-in-out-soft) infinite alternate;
+  }
+  .ceu > svg:nth-child(4n + 2) path {
+    animation: cintilar 5s var(--ease-in-out-soft) infinite;
+  }
+  .ceu > svg:nth-child(8n + 6) path {
+    animation-delay: -2.5s;
+  }
+  .m1,
+  .m2 {
+    animation: bater-asas 6s var(--ease-in-out-soft) infinite;
+  }
+  .m1 {
+    --giro: -16deg;
+  }
+  .m2 {
+    --giro: 18deg;
+    animation-delay: -3.4s;
+  }
+  section:not([data-em-cena]) :is(.lua, .ceu path, .m1, .m2) {
+    animation-play-state: paused;
+  }
+
+  /* Envelope abre com o scroll. Fechado, fica logo abaixo do título; o bolso
+     desce no ritmo da rolagem e revela a folha, que não sai do lugar. O trecho
+     de scroll é igual ao que o bolso desce: o vão abaixo dele nunca aparece. */
+  @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% entry-crossing 100%) {
+    .envelope {
+      --bolso: clamp(170px, 38vw, 290px);
+      --topo: clamp(70px, 13vw, 110px); /* padding-top do .envelope */
+      --folga: 24px; /* do topo do .envelope até o envelope fechado */
+      view-timeline: --envelope block;
+    }
+    .dobra,
+    .interior {
+      display: block;
+    }
+    .interior {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#8f0f10 0 0) bottom / 100% var(--bolso) no-repeat;
+      z-index: -1;
+    }
+    .envelope svg.dobra {
+      transform-origin: top;
+      filter: drop-shadow(0 3px 4px rgba(50, 0, 4, 0.35));
+    }
+    .envelope svg.aba {
+      transform-origin: top;
+    }
+    .interior,
+    .frente,
+    .envelope svg.dobra,
+    .envelope svg.aba,
+    .folha {
+      /* Sem o atalho `animation`: o minificador descarta curva e fill quando não há nome. */
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --envelope;
+      animation-range: entry-crossing calc(var(--bolso) + var(--folga)) entry-crossing 100%;
+    }
+    .frente {
+      animation-name: bolso;
+    }
+    .interior {
+      animation-name: bolso, interior;
+    }
+    .envelope svg.dobra {
+      animation-name: dobra;
+    }
+    .envelope svg.aba {
+      animation-name: aba;
+    }
+    .folha {
+      animation-name: folha;
+    }
+  }
+}
+
+@keyframes cair {
+  from {
+    opacity: 0;
+    translate: 0 -70px;
+    rotate: 14deg;
+    scale: 1.14;
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes flutuar {
+  to {
+    translate: 0 10px;
+  }
+}
+@keyframes cintilar {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes bater-asas {
+  0%,
+  78%,
+  86%,
+  94%,
+  100% {
+    transform: rotate(var(--giro)) scaleX(1);
+  }
+  82%,
+  90% {
+    transform: rotate(var(--giro)) scaleX(0.68);
+  }
+}
+@keyframes bolso {
+  from {
+    transform: translateY(calc(-100% + var(--bolso) + var(--folga)));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes dobra {
+  0% {
+    transform: scaleY(1);
+    visibility: visible;
+  }
+  14% {
+    transform: scaleY(0);
+    visibility: visible;
+  }
+  14.1%,
+  100% {
+    transform: scaleY(0);
+    visibility: hidden;
+  }
+}
+/* Cresce a partir da borda do bolso; de 40% em diante a ponta fica fixa no topo. */
+@keyframes aba {
+  0%,
+  14% {
+    transform: translateY(calc(14% - 0.14 * var(--bolso) + 0.86 * var(--folga))) scaleY(0);
+  }
+  40% {
+    transform: translateY(0) scaleY(0.45);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+/* Recorta a parte da folha que passaria por baixo do bolso. */
+@keyframes folha {
+  from {
+    clip-path: inset(-30px -30px calc(100% + var(--topo) - var(--bolso) - var(--folga) + 10px) -30px);
+  }
+  to {
+    clip-path: inset(-30px -30px 0 -30px);
+  }
+}
+@keyframes interior {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}

@@ -83,8 +83,9 @@ dialog .bt{letter-spacing:normal;margin:14px auto 0;display:flex;border:0;font:7
 #meses{background:var(--color-marrom);padding:clamp(60px,8vw,110px) 0 0;text-align:center}
 #meses h2 i{display:block;color:#efb4bd;font-size:.72em;margin-top:-.14em}
 .envelope{position:relative;width:min(700px,100%);margin:clamp(24px,4vw,44px) auto 0;padding:clamp(70px,13vw,110px) clamp(18px,5vw,44px) 0;isolation:isolate}
-.envelope>svg{position:absolute;left:0;bottom:0;width:100%;height:clamp(170px,38vw,290px);z-index:2;filter:drop-shadow(0 -5px 8px rgba(50,0,4,.35))}
-.envelope>svg.aba{z-index:-1;height:100%;filter:none}
+.frente{position:absolute;inset:0;z-index:2;pointer-events:none}
+.envelope svg{position:absolute;left:0;bottom:0;width:100%;height:clamp(170px,38vw,290px);filter:drop-shadow(0 -5px 8px rgba(50,0,4,.35))}
+.envelope svg.aba{z-index:-1;height:100%;filter:none}
 .folha{position:relative;background:var(--color-papel);color:var(--color-tinta);padding:clamp(26px,5vw,44px) 14px clamp(80px,17vw,130px);font-size:clamp(18px,3.4vw,27px);line-height:1.35;letter-spacing:-.025em;box-shadow:0 0 16px rgba(50,0,4,.35);isolation:isolate}
 .spoiler{width:clamp(150px,30vw,230px);margin:24px auto 0;color:#fff;font-size:14px;letter-spacing:0;border:12px solid;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath fill='%23614260' d='M0 0H24a6 6 0 0 0 12 0H60V24a6 6 0 0 0 0 12V60H36a6 6 0 0 0-12 0H0V36a6 6 0 0 0 0-12z'/%3E%3C/svg%3E") 20 fill/12px round;padding:22px 0 20px}
 .spoiler img{width:92%;margin:0 auto 12px}

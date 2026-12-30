@@ -56,7 +56,7 @@ Crawlers (Google, assistentes de IA, previews de link) recebem o conteúdo compl
 │   │   └── originkit/          # bank Originkit
 │   ├── hooks/                  # hooks (+ index.ts)
 │   ├── lib/                    # utils, asset(), theme
-│   └── styles/                 # main.css (Tailwind + tokens) e site.css (estilos da página)
+│   └── styles/                 # main.css (Tailwind + tokens), site.css (página) e motion.css (animações)
 ├── public/                     # favicon e img/ (ilustrações e fotos)
 ├── docs/                       # brief, PRD, direção de arte, referências
 ├── components.json             # shadcn + registries

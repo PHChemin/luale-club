@@ -26,8 +26,17 @@ O site reproduz fielmente a página de referência da identidade, em `docs/refer
 | Preço | `price.tsx` | placa com fitas |
 | Rodapé | `site-footer.tsx` | logo e Instagram |
 
+## Movimento
+
+Movimento de papel, em `src/styles/motion.css`. Toda animação termina no visual de `site.css`; com reduced motion a página fica estática.
+
+- **Momento assinatura:** o envelope de "Todo mês" começa fechado logo abaixo do título e, conforme o scroll, o bolso desce e revela a carta (CSS scroll-driven; navegador sem suporte mostra o envelope aberto).
+- Peças da edição caem na mesa uma a uma quando aparecem na tela.
+- Zoom: a imagem sai da peça tocada e volta para ela ao fechar (`useZoomDialog`).
+- Loops discretos, pausados fora da tela: lua flutua, parte das estrelas cintila, mariposas batem as asas.
+- Hover de botões e peças.
+
 ## Implementação
 
 - Tokens em `src/styles/main.css`; estilos da página em `src/styles/site.css`, com as mesmas classes da referência.
-- Movimento: só o hover de botões e peças.
 - Botão de compra: Shopee (`links.shopee`). Botão do preço: formulário (`links.form`) ou, sem ele, Instagram.
