@@ -23,6 +23,7 @@ O site reproduz fielmente a página de referência da identidade, em `docs/refer
 | Edição de janeiro | `edition.tsx` | peças sobre a mesa; cada uma abre ampliada |
 | Todo mês | `monthly.tsx` | envelope aberto com spoiler |
 | Onde compra | `buy.tsx` | nota presa com tachas |
+| Lançamento | `launch.tsx` | faixa dourada com letreiro rolante (`Marquee`) |
 | Preço | `price.tsx` | placa com fitas |
 | Rodapé | `site-footer.tsx` | logo e Instagram |
 
@@ -34,6 +35,8 @@ Movimento de papel, em `src/styles/motion.css`. Toda animação termina no visua
 - Peças da edição caem na mesa uma a uma quando aparecem na tela.
 - Zoom: a imagem sai da peça tocada e volta para ela ao fechar (`useZoomDialog`).
 - Loops discretos, pausados fora da tela: lua flutua, parte das estrelas cintila, mariposas batem as asas.
+- Clique em qualquer ponto solta partículas douradas (`ClickEffects`).
+- Letreiro de lançamento corre devagar, pausa no hover e fora da tela.
 - Hover de botões e peças.
 
 ## Implementação

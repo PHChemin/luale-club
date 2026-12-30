@@ -154,6 +154,11 @@ export const edition = {
   zoomClose: "Fechar",
 } as const
 
+export const launch = {
+  label: "Lançamento",
+  edition: edition.title,
+} as const
+
 export const monthly = {
   title: "Todo mês,",
   titleItalic: "uma edição diferente.",

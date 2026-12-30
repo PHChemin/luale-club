@@ -105,6 +105,13 @@ dialog .bt{letter-spacing:normal;margin:14px auto 0;display:flex;border:0;font:7
 .tacha{width:46px}
 .estr{position:absolute;z-index:-2;fill:#6b4a45;opacity:.8}
 
+/* faixa de lançamento */
+.faixa{position:relative;isolation:isolate;overflow:clip;background:var(--color-ouro);color:var(--color-tinta);padding:clamp(12px,1.6vw,18px) 0}
+.faixa p{display:flex;align-items:center;white-space:nowrap;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.faixa b{font:italic 400 1em/1.1 var(--font-fell)}
+.faixa span{font-family:"Manufacturing Consent",var(--font-fell);letter-spacing:0}
+.faixa svg{width:.62em;margin-inline:.8em;fill:var(--color-vinho);flex:none}
+
 /* preço */
 #preco{background:#5b2425;padding:clamp(110px,13vw,170px) 0}
 .placa{position:relative;width:min(640px,100%);margin:auto;padding:clamp(56px,8vw,84px) clamp(24px,6vw,64px);color:var(--color-tinta);text-align:center;isolation:isolate}

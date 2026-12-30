@@ -39,6 +39,7 @@
     --giro: 18deg;
     animation-delay: -3.4s;
   }
+  .faixa:not([data-em-cena]) .animate-marquee,
   section:not([data-em-cena]) :is(.lua, .ceu path, .m1, .m2) {
     animation-play-state: paused;
   }
