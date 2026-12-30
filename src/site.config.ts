@@ -111,7 +111,7 @@ export type SiteConfig = {
 export const site: SiteConfig = {
   name: "Lualê Mail Club",
   alternateName: ["Lualê", "Luale Mail Club", "Luale Club"],
-  url: "https://phchemin.github.io/luale-club/",
+  url: "https://www.lualemailclub.com.br/",
   title: "Lualê Mail Club · Clube de cartas e papelaria ilustrada",
   description:
     "Clube de cartas: todo mês, uma edição nova de papelaria ilustrada, com carta, postais, adesivos e selo, chega pelo correio. Sem mensalidade.",

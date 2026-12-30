@@ -37,7 +37,7 @@ Uma frase: o visitante deve sair entendendo X e fazendo Y (ex.: clicar no WhatsA
 
 | Campo | Valor |
 | --- | --- |
-| URL desejada | (ex.: www.cliente.com.br ou linktree.seudominio.com.br) |
+| URL desejada | www.lualemailclub.com.br |
 | Quem compra / renova o domínio | Cliente / Freelancer |
 | Já possui domínio? | Sim / Não |
 

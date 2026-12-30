@@ -12,7 +12,7 @@ Cole as respostas aqui antes de pedir ao agente para personalizar o esqueleto.
 - WhatsApp (com DDI, só números):
 - E-mail:
 - Instagram / outras redes: https://www.instagram.com/luale.mailclub/ · loja: https://br.shp.ee/Wp26SUfL
-- Domínio desejado:
+- Domínio desejado: www.lualemailclub.com.br
 - Logo / fotos disponíveis (reais do cliente valem mais que banco de imagem):
 - Identidade visual (manual, fontes, cores oficiais) — se existir, é o que vale: `docs/references/site-base/`
 

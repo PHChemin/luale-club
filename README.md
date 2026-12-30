@@ -102,14 +102,13 @@ Instruções em [`AGENTS.md`](AGENTS.md) (lido por Cursor, Codex, Copilot, Gemin
 
 1. **Settings → Pages → Source → GitHub Actions**.
 2. Push na `main` (workflow `.github/workflows/deploy.yml`).
-3. Se CSS/JS quebrarem em `phchemin.github.io/luale-club/`, descomente `VITE_BASE_PATH: /luale-club/` no workflow.
-4. Domínio: `docs/DEPLOY.md`.
+3. Domínio: `www.lualemailclub.com.br` (DNS e Pages em `docs/DEPLOY.md`).
 
 ## Scripts
 
 ```bash
 npm run dev       # desenvolvimento
-npm run build     # dist/ pré-renderizado + robots.txt + sitemap.xml
+npm run build     # dist/ pré-renderizado + robots.txt + sitemap.xml + llms.txt
 npm run preview   # testa o build localmente
 npm run shots     # prints 390/1440 em .shots/ + erros do console
 ```
