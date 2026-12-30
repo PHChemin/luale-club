@@ -14,7 +14,7 @@ export const nav = [
 export const hero = {
   logoAlt: "Lualê",
   title: "Mail",
-  titleItalic: "club",
+  titleItalic: "Club",
   support: "Todo mês, uma edição nova de papelaria ilustrada chega pelo correio.",
   cta: "Ver a edição de janeiro",
 } as const
@@ -38,6 +38,8 @@ export const club = {
 
 export type Piece = {
   src: string
+  /** Versão de 640px para a mesa em telas pequenas; o zoom usa `src`. */
+  small?: string
   width: number
   height: number
   alt: string
@@ -84,6 +86,7 @@ const pieceGroups: readonly PieceGroup[] = [
       },
       {
         src: "/img/p-corvo.webp",
+        small: "/img/p-corvo-640.webp",
         width: 1200,
         height: 748,
         alt: "Postal com um corvo e um maço de cartas: Cartas para a Noite",
@@ -136,6 +139,7 @@ const pieceGroups: readonly PieceGroup[] = [
     pieces: [
       {
         src: "/img/p-cartela.webp",
+        small: "/img/p-cartela-640.webp",
         width: 1080,
         height: 1440,
         alt: "Cartela com seis adesivos: mariposa, Alma noturna, Frágil, vela Aroma da Noite, placa Só respondo cartas depois da meia-noite e corvo de pelúcia",

@@ -5,7 +5,7 @@ Cole as respostas aqui antes de pedir ao agente para personalizar o esqueleto.
 
 ## Dados (essencial)
 
-- Nome / marca: Lualê mail club
+- Nome / marca: Lualê Mail Club
 - Segmento: clube de cartas — papelaria ilustrada por correio
 - Cidade / região (se relevante):
 - 3 serviços ou produtos: uma edição por mês (carta, postais, cards, adesivos, selo e marca-páginas)

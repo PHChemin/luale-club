@@ -22,6 +22,8 @@ function Group({ group, onOpen }: GroupProps) {
           <img
             loading="lazy"
             src={asset(piece.src)}
+            srcSet={piece.small && `${asset(piece.small)} 640w, ${asset(piece.src)} ${piece.width}w`}
+            sizes={piece.small && "(max-width: 760px) 58vw, 380px"}
             width={piece.width}
             height={piece.height}
             alt={piece.alt}

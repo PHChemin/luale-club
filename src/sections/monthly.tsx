@@ -30,7 +30,7 @@ export function Monthly() {
               {monthly.note}
             </p>
             <div className="spoiler">
-              <img src={asset("/img/mariposa.webp")} width={640} height={427} alt={monthly.spoilerAlt} />
+              <img loading="lazy" src={asset("/img/mariposa.webp")} width={640} height={427} alt={monthly.spoilerAlt} />
               {monthly.spoiler}
             </div>
           </div>

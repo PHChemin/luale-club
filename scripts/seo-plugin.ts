@@ -34,7 +34,9 @@ function jsonLd(site: SiteConfig) {
     "@type": site.schemaType,
     "@id": `${site.url}#marca`,
     name: site.name,
+    alternateName: site.alternateName,
     url: site.url,
+    logo: site.logo && absolute(site, site.logo),
     description: site.description,
     image: site.ogImage && absolute(site, site.ogImage),
     email: site.contact.email,
@@ -57,6 +59,23 @@ function jsonLd(site: SiteConfig) {
     }
   }
 
+  const product = site.product && {
+    "@type": "Product",
+    "@id": `${site.url}#produto`,
+    name: site.product.name,
+    description: site.product.description,
+    image: site.product.images.map((image) => absolute(site, image)),
+    brand: { "@id": `${site.url}#marca` },
+    offers: {
+      "@type": "Offer",
+      price: site.product.price,
+      priceCurrency: site.product.currency,
+      availability: site.product.availability && `https://schema.org/${site.product.availability}`,
+      url: site.product.url ?? site.url,
+      seller: { "@id": `${site.url}#marca` },
+    },
+  }
+
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -69,6 +88,7 @@ function jsonLd(site: SiteConfig) {
         inLanguage: site.lang,
         publisher: { "@id": `${site.url}#marca` },
       },
+      ...(product ? [product] : []),
     ],
   }
 
@@ -118,6 +138,34 @@ function robots(site: SiteConfig) {
   return blocks.join("\n")
 }
 
+/** Resumo em texto para assistentes de IA (https://llmstxt.org). */
+function llms(site: SiteConfig) {
+  const { product, social } = site
+  const profiles = Object.entries(social).filter(([, url]) => url)
+  return [
+    `# ${site.name}`,
+    "",
+    `> ${site.description}`,
+    "",
+    ...(product
+      ? [
+          `## ${product.name}`,
+          "",
+          product.description,
+          "",
+          `Preço: ${product.price.replace(".", ",")} ${product.currency}`,
+          "",
+        ]
+      : []),
+    "## Links",
+    "",
+    `- [Site](${site.url})`,
+    ...profiles.map(([name, url]) => `- [${name[0].toUpperCase()}${name.slice(1)}](${url})`),
+    ...(site.store ? [`- [Loja](${site.store})`] : []),
+    "",
+  ].join("\n")
+}
+
 function sitemap(site: SiteConfig) {
   const today = new Date().toISOString().slice(0, 10)
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -147,7 +195,7 @@ function warnings(site: SiteConfig, publicDir: string) {
 /**
  * SEO a partir de `src/site.config.ts`:
  * - troca `<!--seo-head-->` no index.html por title, metas, OG, Twitter e JSON-LD;
- * - no build, gera `robots.txt` e `sitemap.xml` e avisa sobre placeholders.
+ * - no build, gera `robots.txt`, `sitemap.xml` e `llms.txt` e avisa sobre placeholders.
  */
 export function seo(site: SiteConfig): Plugin {
   let publicDir = "public"
@@ -167,6 +215,7 @@ export function seo(site: SiteConfig): Plugin {
     generateBundle() {
       if (isSsr) return
       this.emitFile({ type: "asset", fileName: "robots.txt", source: robots(site) })
+      if (site.allowAiCrawlers) this.emitFile({ type: "asset", fileName: "llms.txt", source: llms(site) })
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap(site) })
 
       const found = warnings(site, publicDir)

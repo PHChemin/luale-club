@@ -7,7 +7,7 @@ construir — não *como* (veja `SDD.md` e `UI_GUIDANCE.md`).
 
 | Campo | Valor |
 | --- | --- |
-| Nome do cliente / marca | Lualê mail club |
+| Nome do cliente / marca | Lualê Mail Club |
 | Área de atuação | Papelaria ilustrada por correio, uma edição por mês |
 | Público-alvo | |
 | Tom de voz | (ex.: acolhedor, técnico, premium, divertido) |

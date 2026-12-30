@@ -7,7 +7,7 @@ import { links } from "@/site.config"
 export function SiteFooter() {
   return (
     <footer>
-      <img src={asset("/img/logo-claro.svg")} width={1120} height={635} alt={footer.logoAlt} />
+      <img loading="lazy" src={asset("/img/logo-claro.svg")} width={1120} height={635} alt={footer.logoAlt} />
       <ExternalLink href={links.instagram}>{instagramHandle}</ExternalLink>
       <p>{footer.farewell}</p>
     </footer>

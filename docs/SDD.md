@@ -18,7 +18,7 @@ Visão técnica da landing. Stack herdada do React Landpage Template; ajuste est
 ```
 código-fonte (repo)
   → npm run build
-      1. vite build                → dist/ (HTML/CSS/JS) + robots.txt + sitemap.xml
+      1. vite build                → dist/ (HTML/CSS/JS) + robots.txt + sitemap.xml + llms.txt
       2. vite build --ssr          → dist/.ssr/entry-server.js
       3. scripts/prerender.mjs     → injeta o HTML da página em dist/index.html
   → GitHub Actions → GitHub Pages
@@ -57,7 +57,7 @@ Crawlers (Google, assistentes de IA, previews de link) recebem o conteúdo compl
 │   ├── hooks/                  # hooks (+ index.ts)
 │   ├── lib/                    # utils, asset(), theme
 │   └── styles/                 # main.css (Tailwind + tokens), site.css (página) e motion.css (animações)
-├── public/                     # favicon e img/ (ilustrações e fotos)
+├── public/                     # favicon, apple-touch-icon, og-image, fonts/ e img/
 ├── docs/                       # brief, PRD, direção de arte, referências
 ├── components.json             # shadcn + registries
 ├── originkit.components.json

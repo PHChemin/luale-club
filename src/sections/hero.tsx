@@ -37,10 +37,12 @@ export function Hero() {
       <div className="cartao trama">
         <div className="onda" />
         <Sticker
+          eager
           src="/img/estrela.webp"
           style={{ width: "13%", left: "15%", top: "-4%", transform: "rotate(-14deg)" }}
         />
         <Sticker
+          eager
           src="/img/estrela.webp"
           style={{ width: "8%", right: "13%", bottom: "17%", transform: "rotate(16deg)" }}
         />
@@ -62,9 +64,9 @@ export function Hero() {
           {hero.cta}
         </a>
       </div>
-      <Sticker src="/img/lua.webp" className="lua" />
-      <Sticker src="/img/kraft.webp" className="kraft" />
-      <Sticker src="/img/estrela.webp" className="estk" />
+      <Sticker eager src="/img/lua.webp" className="lua" />
+      <Sticker eager src="/img/kraft.webp" className="kraft" />
+      <Sticker eager src="/img/estrela.webp" className="estk" />
     </section>
   )
 }
