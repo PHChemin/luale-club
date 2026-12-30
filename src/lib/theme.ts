@@ -2,7 +2,7 @@
  * Cor da marca para efeitos em canvas/WebGL, que não leem `var(--primary)`.
  * Manter igual a `--primary` em `src/styles/main.css`.
  */
-export const brandColor = "#0f6b5c"
+export const brandColor = "#6d1f34"
 
 import { useEffect, useState } from "react"
 

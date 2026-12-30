@@ -48,16 +48,16 @@ export type SiteConfig = {
   locale: string
   /** Cor da barra do navegador no mobile (igual ao fundo do topo). */
   themeColor: string
-  /** Caminho em `public/` — PNG ou JPG 1200×630. */
-  ogImage: string
-  ogImageAlt: string
+  /** Caminho em `public/` — PNG ou JPG 1200×630. Sem valor, as metas de imagem não são geradas. */
+  ogImage?: string
+  ogImageAlt?: string
   /** Tipo schema.org mais específico que descreve o negócio. Ver a skill `seo`. */
   schemaType: SchemaType
   contact: {
     /** DDI + DDD + número, só dígitos. */
-    whatsapp: string
-    whatsappMessage: string
-    email: string
+    whatsapp?: string
+    whatsappMessage?: string
+    email?: string
     phone?: string
   }
   /** Perfis oficiais (viram `sameAs` no JSON-LD). */
@@ -89,32 +89,36 @@ export type SiteConfig = {
 }
 
 export const site: SiteConfig = {
-  name: "Nome da Marca",
-  url: "https://www.cliente.com.br/",
-  title: "Nome da Marca · Serviço principal em Cidade",
+  name: "Lualê mail club",
+  url: "https://phchemin.github.io/luale-club/",
+  title: "Lualê mail club",
   description:
-    "Serviço principal para quem precisa de resultado X em Cidade. Atendimento próximo, sem burocracia: chame no WhatsApp e tire suas dúvidas.",
+    "Um clube de cartas: todo mês, uma edição nova de papelaria ilustrada que viaja pelo correio até a sua casa.",
   lang: "pt-BR",
   locale: "pt_BR",
-  themeColor: "#12141a",
-  ogImage: "/og-image.png",
-  ogImageAlt: "Nome da Marca — serviço principal em Cidade",
-  schemaType: "ProfessionalService",
-  contact: {
-    whatsapp: "5500000000000",
-    whatsappMessage: "Olá! Vim pelo site e gostaria de mais informações.",
-    email: "contato@cliente.com.br",
-  },
+  themeColor: "#93304f",
+  schemaType: "OnlineStore",
+  contact: {},
   social: {
-    instagram: "https://www.instagram.com/SEU_USUARIO",
+    instagram: "https://www.instagram.com/luale.mailclub/",
   },
-  areaServed: ["Cidade"],
   allowAiCrawlers: true,
 }
 
-export const links = {
-  whatsapp: `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`,
-  email: `mailto:${site.contact.email}`,
+type SiteLinks = {
+  instagram: string
+  whatsapp: string
+  /** Loja na Shopee. Vazio: o botão de "Onde compra?" leva ao Instagram. */
+  shopee: string
+  /** Formulário do clube. Vazio: o botão do preço leva ao Instagram. */
+  form: string
+}
+
+export const links: SiteLinks = {
   instagram: site.social.instagram ?? "",
-  portfolio: "https://example.com",
-} as const
+  whatsapp: site.contact.whatsapp
+    ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage ?? "")}`
+    : "",
+  shopee: "https://br.shp.ee/Wp26SUfL",
+  form: "",
+}

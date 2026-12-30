@@ -1,72 +1,180 @@
 /**
  * Textos da página. Seções leem daqui; layout não carrega texto solto.
- * Identidade e contatos ficam em `src/site.config.ts`.
+ * Identidade e links ficam em `src/site.config.ts`.
  */
 
+export const instagramHandle = "@luale.mailclub"
+
 export const nav = [
-  { href: "#servicos", id: "servicos", label: "Serviços" },
-  { href: "#trabalhos", id: "trabalhos", label: "Trabalhos" },
-  { href: "#sobre", id: "sobre", label: "Sobre" },
-  { href: "#contato", id: "contato", label: "Contato" },
+  { href: "#clube", label: "O clube" },
+  { href: "#janeiro", label: "Edição de janeiro" },
+  { href: "#comprar", label: "Onde compra" },
 ] as const
 
 export const hero = {
-  kicker: "Subtítulo / cidade",
-  headline: "Headline do cliente aqui.",
-  support: "Frase de apoio em uma ou duas linhas. Troque pelos textos do brief.",
-  typing: ["serviço principal", "segundo diferencial", "chamada para contato"],
+  logoAlt: "Lualê",
+  title: "Mail",
+  titleItalic: "club",
+  support: "Todo mês, uma edição nova de papelaria ilustrada chega pelo correio.",
+  cta: "Ver a edição de janeiro",
 } as const
 
-export const services = {
-  eyebrow: "Serviços",
-  title: "O que entra no primeiro scroll depois do hero.",
-  intro: "Um bloco por assunto. Troque os textos e, se fizer sentido, um efeito do bank.",
-  items: [
+export const club = {
+  titleItalic: "É um clube",
+  title: "DE CARTAS",
+  lead: "Um envelope cheio de papelaria criativa e ilustrada, que viaja pelo correio até a sua casa.",
+  paragraphs: [
     {
-      title: "Serviço principal",
-      text: "Uma frase sobre o que o cliente entrega e para quem.",
+      strong: "Todo mês",
+      text: ", o Lualê cria uma edição nova, com tema, desenhos e história próprios. Você escolhe a edição que quer e compra pela Shopee.",
     },
     {
-      title: "Segundo diferencial",
-      text: "O que muda na prática quando a pessoa escolhe esta marca.",
-    },
-    {
-      title: "Como começar",
-      text: "O próximo passo é uma conversa — sem formulário neste stack.",
+      strong:
+        "Ela chega em um envelope cheio de papelaria: carta, postais, adesivos, selos e marca-páginas.",
+      text: " Aí é só fazer um chá, abrir sem pressa e colecionar.",
     },
   ],
 } as const
 
-export const works = {
-  eyebrow: "Trabalhos",
-  title: "Portfólio em carrossel.",
+export type Piece = { src: string; width: number; height: number; alt: string }
+type PieceGroup = { className: string; caption: string; pieces: readonly Piece[] }
+
+/** `className` posiciona o grupo na mesa (`src/styles/site.css`). */
+const pieceGroups: readonly PieceGroup[] = [
+  {
+    className: "cards",
+    caption: "2 cards colecionáveis",
+    pieces: [
+      {
+        src: "/img/p-abrir.webp",
+        width: 326,
+        height: 460,
+        alt: "Card com um punhal sobre uma carta lacrada: Abrir só depois do anoitecer",
+      },
+      {
+        src: "/img/p-trago.webp",
+        width: 437,
+        height: 610,
+        alt: "Card com um corvo levando uma carta: Trago notícias da noite",
+      },
+    ],
+  },
+  {
+    className: "postais",
+    caption: "2 cartões-postais",
+    pieces: [
+      {
+        src: "/img/p-vela.webp",
+        width: 634,
+        height: 423,
+        alt: "Postal com uma vela acesa e a lua: Escrito à luz de vela",
+      },
+      {
+        src: "/img/p-corvo.webp",
+        width: 1200,
+        height: 748,
+        alt: "Postal com um corvo e um maço de cartas: Cartas para a Noite",
+      },
+    ],
+  },
+  {
+    className: "selinho",
+    caption: "1 selo especial",
+    pieces: [
+      {
+        src: "/img/p-selo.webp",
+        width: 143,
+        height: 217,
+        alt: "Selo com um punhal e uma carta: Cartas para a Noite, janeiro",
+      },
+    ],
+  },
+  {
+    className: "marca",
+    caption: "1 marca-páginas",
+    pieces: [
+      {
+        src: "/img/p-marca.webp",
+        width: 240,
+        height: 754,
+        alt: "Marca-páginas com um punhal: Parei aqui, a noite continua",
+      },
+    ],
+  },
+  {
+    className: "carta",
+    caption: "Carta noturna",
+    pieces: [
+      {
+        src: "/img/p-carta.webp",
+        width: 521,
+        height: 738,
+        alt: "Carta em papel lilás que começa com: Querida alma noturna, se esta carta chegou até você, é porque a noite sabia o seu endereço",
+      },
+    ],
+  },
+  {
+    className: "cartela",
+    caption: "Cartela de adesivos",
+    pieces: [
+      {
+        src: "/img/p-cartela.webp",
+        width: 1080,
+        height: 1440,
+        alt: "Cartela com seis adesivos: mariposa, Alma noturna, Frágil, vela Aroma da Noite, placa Só respondo cartas depois da meia-noite e corvo de pelúcia",
+      },
+    ],
+  },
+]
+
+export const edition = {
+  eyebrow: "Edição de janeiro",
+  title: "Cartas para a Noite",
   intro:
-    "Cada slide aceita qualquer conteúdo: foto, vídeo ou card. As setas do teclado também navegam.",
-  cta: "Quero um projeto assim",
-  items: [
-    { title: "Projeto um", tag: "Identidade" },
-    { title: "Projeto dois", tag: "Site" },
-    { title: "Projeto três", tag: "Campanha" },
-    { title: "Projeto quatro", tag: "Fotografia" },
-    { title: "Projeto cinco", tag: "Evento" },
+    "Para quem escreve de madrugada, à luz de vela. Toque em cada peça para ver de perto.",
+  groups: pieceGroups,
+  zoomLabel: "Peça ampliada",
+  zoomClose: "Fechar",
+} as const
+
+export const monthly = {
+  title: "Todo mês,",
+  titleItalic: "uma edição diferente.",
+  noteTitle: "Perdeu uma edição? Calma!",
+  note: "As edições anteriores continuam disponíveis na loja, para você colecionar no seu tempo.",
+  spoilerAlt: "Adesivo de mariposa lilás com brilhos",
+  spoiler: "(um leve spoiler)",
+} as const
+
+export const buy = {
+  title: "Onde compra?",
+  leadStrong: "A compra é toda pela Shopee,",
+  lead: " do pedido ao pagamento.",
+  notice: "As vendas da primeira edição abrem em janeiro.",
+  ctaShopee: "Ir para a loja na Shopee",
+  ctaInstagram: "Acompanhar no Instagram",
+  steps: [
+    { strong: "Entre na loja:", text: "o Lualê vende na Shopee." },
+    { strong: "Escolha a edição:", text: "cada mês tem a sua." },
+    { strong: "Feche o pedido:", text: "você paga pela Shopee." },
+    { strong: "Espere a carta:", text: "ela vai pelo correio." },
   ],
 } as const
 
-export const about = {
-  eyebrow: "Sobre",
-  title: "Números que o cliente quer mostrar.",
-  intro: "O ticker espera entrar na tela. O locale padrão é pt-BR.",
-  stats: [
-    { value: 12, label: "anos de ofício" },
-    { value: 80, label: "projetos entregues" },
-    { value: 4, label: "cidades atendidas" },
-  ],
+export const price = {
+  title: "A primeira edição chega em janeiro!",
+  currency: "R$",
+  value: "39,90",
+  unitStrong: "por edição.",
+  unit: " Sem mensalidade: você compra só a edição que quiser.",
+  clubQuestion: "Quer receber todo mês?",
+  clubInstagram: "Siga o Lualê no Instagram para saber quando cada edição abre.",
+  clubForm: "Preencha o formulário do clube.",
+  ctaInstagram: "Seguir no Instagram",
+  ctaForm: "Preencher o formulário",
 } as const
 
-export const contact = {
-  eyebrow: "Contato",
-  title: "A conversa continua no WhatsApp.",
-  intro: "Pages é estático: o botão é um link, não um formulário.",
-  instagramHandle: "@SEU_USUARIO",
-  portfolioLabel: "portfólio completo",
+export const footer = {
+  logoAlt: "Lualê",
+  farewell: "Até a próxima lua.",
 } as const

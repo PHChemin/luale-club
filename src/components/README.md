@@ -95,6 +95,8 @@ Peças que se repetem entre seções. As seções do demo (`src/sections/`) usam
 | --- | --- | --- |
 | SiteHeader | `site-header.tsx` | Âncoras, seção ativa, esconde ao rolar, menu no Sheet |
 | WhatsAppCta | `whatsapp-cta.tsx` | Link real para `wa.me` (de `site.config.ts`); `pulse` dá 3 pulsos de anel |
+| ExternalLink | `external-link.tsx` | Link para fora do site, em nova aba |
+| Sticker | `sticker.tsx` | Recorte decorativo solto (lua, estrela, fita, tacha) |
 | SectionHeading | `section-heading.tsx` | Eyebrow, título e frase |
 | Reveal | `reveal.tsx` | Entrada no scroll, sem blur; `index` faz o stagger; visível sem JS |
 

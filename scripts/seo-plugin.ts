@@ -36,9 +36,9 @@ function jsonLd(site: SiteConfig) {
     name: site.name,
     url: site.url,
     description: site.description,
-    image: absolute(site, site.ogImage),
+    image: site.ogImage && absolute(site, site.ogImage),
     email: site.contact.email,
-    telephone: site.contact.phone ?? `+${site.contact.whatsapp}`,
+    telephone: site.contact.phone ?? (site.contact.whatsapp && `+${site.contact.whatsapp}`),
     sameAs: sameAs.length ? sameAs : undefined,
     knowsAbout: site.knowsAbout,
   }
@@ -77,7 +77,7 @@ function jsonLd(site: SiteConfig) {
 }
 
 function headTags(site: SiteConfig) {
-  const image = absolute(site, site.ogImage)
+  const image = site.ogImage && absolute(site, site.ogImage)
   const meta = (attr: "name" | "property", key: string, content: string) =>
     `<meta ${attr}="${key}" content="${escapeAttr(content)}" />`
 
@@ -93,14 +93,18 @@ function headTags(site: SiteConfig) {
     meta("property", "og:title", site.title),
     meta("property", "og:description", site.description),
     meta("property", "og:url", site.url),
-    meta("property", "og:image", image),
-    meta("property", "og:image:width", "1200"),
-    meta("property", "og:image:height", "630"),
-    meta("property", "og:image:alt", site.ogImageAlt),
-    meta("name", "twitter:card", "summary_large_image"),
+    ...(image
+      ? [
+          meta("property", "og:image", image),
+          meta("property", "og:image:width", "1200"),
+          meta("property", "og:image:height", "630"),
+          meta("property", "og:image:alt", site.ogImageAlt ?? site.name),
+          meta("name", "twitter:image", image),
+        ]
+      : []),
+    meta("name", "twitter:card", image ? "summary_large_image" : "summary"),
     meta("name", "twitter:title", site.title),
     meta("name", "twitter:description", site.description),
-    meta("name", "twitter:image", image),
     `<script type="application/ld+json">\n${jsonLd(site)}\n</script>`,
   ].join("\n    ")
 }
@@ -133,7 +137,8 @@ function warnings(site: SiteConfig, publicDir: string) {
     if (flat.includes(text)) found.push(`placeholder "${text}" em src/site.config.ts`)
   }
   if (!site.url.endsWith("/")) found.push("site.url precisa terminar com /")
-  if (!existsSync(path.join(publicDir, site.ogImage))) found.push(`imagem OG ausente: public${site.ogImage} (1200×630)`)
+  if (!site.ogImage) found.push("sem ogImage: links compartilhados saem sem imagem (1200×630)")
+  else if (!existsSync(path.join(publicDir, site.ogImage))) found.push(`imagem OG ausente: public${site.ogImage} (1200×630)`)
   if (site.title.length > 60) found.push(`title com ${site.title.length} caracteres (ideal ≤ 60)`)
   if (site.description.length > 160) found.push(`description com ${site.description.length} caracteres (ideal ≤ 160)`)
   return found

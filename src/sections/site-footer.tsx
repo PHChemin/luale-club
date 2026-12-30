@@ -1,15 +1,15 @@
-import { site } from "@/site.config"
+import { ExternalLink } from "@/components/site"
+import { footer, instagramHandle } from "@/content"
+import { asset } from "@/lib/asset"
+import { links } from "@/site.config"
 
-const year = new Date().getFullYear()
-
+/** Fecho com a marca e o Instagram. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border px-6 py-8 text-center text-xs text-muted-foreground">
-      <p>
-        <span className="font-mono">{site.name}</span> ·{" "}
-        {/* O HTML pré-renderizado traz o ano do build; na virada do ano o cliente pode divergir. */}
-        <span suppressHydrationWarning>{year}</span>
-      </p>
+    <footer>
+      <img src={asset("/img/logo-claro.svg")} width={1120} height={635} alt={footer.logoAlt} />
+      <ExternalLink href={links.instagram}>{instagramHandle}</ExternalLink>
+      <p>{footer.farewell}</p>
     </footer>
   )
 }

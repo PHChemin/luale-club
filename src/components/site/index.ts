@@ -1,4 +1,6 @@
+export { ExternalLink } from "./external-link"
 export { Reveal } from "./reveal"
 export { SectionHeading } from "./section-heading"
 export { SiteHeader, type SiteNavItem } from "./site-header"
+export { Sticker } from "./sticker"
 export { WhatsAppCta, WhatsAppIcon } from "./whatsapp-cta"

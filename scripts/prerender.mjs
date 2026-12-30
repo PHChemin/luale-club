@@ -16,7 +16,8 @@ if (!template.includes("<!--app-html-->")) {
   throw new Error("[prerender] marcador <!--app-html--> não encontrado em dist/index.html")
 }
 
-const html = template.replace("<!--app-html-->", render())
+// Função no replace: textos com "$" (preços) entram literais.
+const html = template.replace("<!--app-html-->", () => render())
 await writeFile(htmlPath, html)
 await rm(ssrDir, { recursive: true, force: true })
 

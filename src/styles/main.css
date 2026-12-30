@@ -1,20 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./site.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-fell: "IM Fell DW Pica", Georgia, serif;
+  --font-sans: "Instrument Sans", Arial, sans-serif;
 
-  --color-ink: #12141a;
-  --color-ink-muted: #6b7280;
-  --color-paper: #f4f5f7;
-  --color-brand: #0f6b5c;
-  --color-brand-hover: #0c5649;
-  --color-surface: #ffffff;
+  --color-rosa: #93304f;
+  --color-vinho: #6d1f34;
+  --color-marrom: #592526;
+  --color-ameixa: #35202f;
+  --color-creme: #ece3cd;
+  --color-papel: #f4f1ea;
+  --color-ouro: #dba935;
+  --color-lima: #c6c561;
+  --color-rose: #f4c3c8;
+  --color-tinta: #4d1f24;
 
   /* Movimento — curvas viram utilities (`ease-out-soft`…). Ver skill `motion`. */
   --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
@@ -115,31 +120,31 @@
   }
 }
 
-/* Demo dark theme — replace tokens per client in docs/UI_GUIDANCE.md */
+/* Tokens shadcn com a paleta da marca */
 :root {
-  --background: #12141a;
-  --foreground: #f4f5f7;
-  --card: #1a1d26;
-  --card-foreground: #f4f5f7;
-  --popover: #1a1d26;
-  --popover-foreground: #f4f5f7;
-  --primary: #0f6b5c;
-  --primary-foreground: #ffffff;
-  --secondary: #24302c;
-  --secondary-foreground: #f4f5f7;
-  --muted: #22262f;
-  --muted-foreground: #9ca3af;
-  --accent: #24302c;
-  --accent-foreground: #f4f5f7;
+  --background: var(--color-ameixa);
+  --foreground: var(--color-papel);
+  --card: var(--color-papel);
+  --card-foreground: var(--color-tinta);
+  --popover: var(--color-papel);
+  --popover-foreground: var(--color-tinta);
+  --primary: var(--color-vinho);
+  --primary-foreground: var(--color-papel);
+  --secondary: var(--color-rose);
+  --secondary-foreground: var(--color-tinta);
+  --muted: var(--color-creme);
+  --muted-foreground: var(--color-marrom);
+  --accent: var(--color-ouro);
+  --accent-foreground: var(--color-tinta);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(244 245 247 / 14%);
-  --input: rgb(244 245 247 / 12%);
-  --ring: #0f6b5c;
-  --chart-1: #0f6b5c;
-  --chart-2: #24302c;
-  --chart-3: #9ca3af;
-  --chart-4: #f4f5f7;
-  --chart-5: #ffffff;
+  --border: rgb(244 241 234 / 14%);
+  --input: rgb(244 241 234 / 12%);
+  --ring: var(--color-ouro);
+  --chart-1: var(--color-rosa);
+  --chart-2: var(--color-ouro);
+  --chart-3: var(--color-lima);
+  --chart-4: var(--color-rose);
+  --chart-5: var(--color-creme);
   --radius: 0.625rem;
 
   /* Durações — feedback < transição < entrada < cena. Ajuste o ritmo ao conceito. */
@@ -157,7 +162,7 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-foreground;
   }
 
   * {
