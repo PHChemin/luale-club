@@ -193,9 +193,10 @@ export const price = {
   value: "39,90",
   unitStrong: "por edição.",
   unit: " Sem mensalidade: você compra só a edição que quiser.",
-  clubQuestion: "Quer receber todo mês?",
+  clubQuestion: "Quer receber todo mês ou garantir a sua antes?",
   clubInstagram: "Siga o Lualê no Instagram para saber quando cada edição abre.",
-  clubForm: "Preencha o formulário do clube.",
+  clubForm:
+    "Se você tem interesse em receber as edições mensalmente ou em comprar antes do lançamento na Shopee, preencha o formulário.",
   ctaInstagram: "Seguir no Instagram",
   ctaForm: "Preencher o formulário",
 } as const

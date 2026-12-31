@@ -154,5 +154,5 @@ export const links: SiteLinks = {
     ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage ?? "")}`
     : "",
   shopee: site.store ?? "",
-  form: "",
+  form: "https://forms.gle/wBzsvPdqfttdH5A78",
 }

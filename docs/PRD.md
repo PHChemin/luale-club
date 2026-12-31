@@ -31,6 +31,7 @@ Uma frase: o visitante deve sair entendendo X e fazendo Y (ex.: clicar no WhatsA
 | WhatsApp | |
 | E-mail | |
 | Instagram | https://www.instagram.com/luale.mailclub/ |
+| Formulário do clube | https://forms.gle/wBzsvPdqfttdH5A78 |
 | Loja na Shopee | https://br.shp.ee/Wp26SUfL |
 
 ## Domínio
